@@ -2,6 +2,10 @@
 
 from __future__ import annotations
 
+import subprocess
+import sys
+from pathlib import Path
+
 import pytest
 from scripts.phase37_evaluate import fit_oof_calibration
 
@@ -126,6 +130,19 @@ def test_ndcg_baseline_gate_rejects_invalid_values() -> None:
         ndcg_baseline_gate(1.1, 0.5, 0.1)
     with pytest.raises(ValueError, match="nonnegative"):
         ndcg_baseline_gate(0.5, 0.5, -0.1)
+
+
+def test_baseline_checker_runs_without_optional_dependencies() -> None:
+    repo_root = Path(__file__).resolve().parents[2]
+    result = subprocess.run(
+        [sys.executable, "-S", str(repo_root / "scripts" / "check_eval_baseline.py")],
+        capture_output=True,
+        check=True,
+        cwd=repo_root,
+        text=True,
+    )
+
+    assert "nDCG@10 gate passed" in result.stdout
 
 
 def test_metric_input_guards() -> None:

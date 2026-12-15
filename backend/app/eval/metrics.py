@@ -6,8 +6,6 @@ import math
 import random
 from collections.abc import Callable, Sequence
 
-import numpy as np
-
 
 def stratified_folds(
     labels: Sequence[int],
@@ -211,6 +209,8 @@ def bootstrap_confidence_intervals(
         raise ValueError("Bootstrap requires equally sized inputs of length >= 5.")
     if n_bootstrap < 1:
         raise ValueError("n_bootstrap must be positive.")
+    import numpy as np
+
     rng = np.random.default_rng(seed)
     samples: dict[str, list[float]] = {
         "ndcg_at_10": [],
@@ -244,6 +244,8 @@ def bootstrap_interval(
         raise ValueError("Bootstrap requires equally sized inputs of length >= 5.")
     if n_bootstrap < 1:
         raise ValueError("n_bootstrap must be positive.")
+    import numpy as np
+
     rng = np.random.default_rng(seed)
     values = []
     for indices in rng.integers(0, len(labels), size=(n_bootstrap, len(labels))):
